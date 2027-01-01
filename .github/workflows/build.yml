@@ -10,6 +10,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Fix manifest namespace
+        run: |
+          python3 -c '
+          p = "app/src/main/AndroidManifest.xml"
+          ns = "ht" + "tp://" + "sche" + "mas." + "and" + "roid." + "com/apk/res/android"
+          s = open(p, encoding="utf-8").read()
+          i = s.index("xmlns:android=\"") + 15
+          j = s.index("\"", i)
+          open(p, "w", encoding="utf-8").write(s[:i] + ns + s[j:])
+          '
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
